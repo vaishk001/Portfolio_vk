@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { 
-  Github, 
-  Linkedin, 
-  Mail, 
-  ArrowDown, 
-  Braces, 
-  Cpu, 
-  Layers, 
-  Zap,
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ArrowDown,
+  // Braces, 
+  Cpu,
+  // Layers, 
+  // Zap,
   Database,
   Globe,
   Terminal,
@@ -170,16 +170,16 @@ const FloatingCard = ({ delay, className, children, x, y }: { delay: number; cla
 const FloatingTechIcon = ({ icon, delay, xLeft, yTop, x, y }: { icon: React.ReactNode; delay: number; xLeft: string; yTop: string; x: any; y: any }) => (
   <motion.div
     initial={{ opacity: 0 }}
-    animate={{ 
+    animate={{
       opacity: [0.4, 0.8, 0.4],
       y: [0, -15, 0],
       rotate: [0, 8, -8, 0]
     }}
-    transition={{ 
-      repeat: Infinity, 
-      duration: 6 + delay, 
-      ease: 'easeInOut', 
-      delay 
+    transition={{
+      repeat: Infinity,
+      duration: 6 + delay,
+      ease: 'easeInOut',
+      delay
     }}
     style={{ left: xLeft, top: yTop, x, y }}
     className="absolute p-3 rounded-xl bg-gray-900/40 border border-white/5 backdrop-blur-md shadow-lg text-gray-500 hover:text-violet-400 hover:border-violet-500/20 hover:scale-110 transition-all duration-300 z-20 cursor-pointer pointer-events-auto"
@@ -199,12 +199,12 @@ const Hero = () => {
     'Open Source Contributor',
   ]);
 
-  const stats = [
-    { icon: <Layers className="w-4 h-4" />, label: 'Projects Built', value: '15+' },
-    { icon: <Braces className="w-4 h-4" />, label: 'Tech Stack', value: 'MERN+' },
-    { icon: <Cpu className="w-4 h-4" />, label: 'AI/ML Models', value: '5+' },
-    { icon: <Zap className="w-4 h-4" />, label: 'Available', value: 'Now' },
-  ];
+  // const stats = [
+  //   { icon: <Layers className="w-4 h-4" />, label: 'Projects Built', value: '15+' },
+  //   { icon: <Braces className="w-4 h-4" />, label: 'Tech Stack', value: 'MERN+' },
+  //   { icon: <Cpu className="w-4 h-4" />, label: 'AI/ML Models', value: '5+' },
+  //   { icon: <Zap className="w-4 h-4" />, label: 'Available', value: 'Now' },
+  // ];
 
   // Mouse Parallax setup using framer-motion springs
   const mouseX = useMotionValue(0);
@@ -229,7 +229,7 @@ const Hero = () => {
   // Parallax layers (deeper factor = less movement/deeper background)
   const ringX = useTransform(springX, (val) => val * 0.05);
   const ringY = useTransform(springY, (val) => val * 0.05);
-  
+
   const visualX = useTransform(springX, (val) => val * 0.04);
   const visualY = useTransform(springY, (val) => val * 0.04);
 
@@ -259,7 +259,7 @@ const Hero = () => {
 
   return (
     <>
-      <section 
+      <section
         className="min-h-screen flex flex-col items-center justify-start relative overflow-hidden bg-transparent neural-bg select-none"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -385,7 +385,7 @@ const Hero = () => {
             style={{ x: visualX, y: visualY }}
           >
             {/* Rotating rings with parallax */}
-            <motion.div 
+            <motion.div
               style={{ x: ringX, y: ringY }}
               className="absolute inset-0 flex items-center justify-center pointer-events-none"
             >
@@ -447,7 +447,7 @@ const Hero = () => {
         </div>
 
         {/* Stats Bar */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.0, duration: 0.6 }}
@@ -465,7 +465,7 @@ const Hero = () => {
               <div className="text-gray-500 text-xs mt-1">{s.label}</div>
             </motion.div>
           ))}
-        </motion.div>
+        </motion.div> */}
 
         {/* Scroll Indicator */}
         <motion.a
